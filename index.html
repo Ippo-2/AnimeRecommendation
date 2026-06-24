@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recommendation Form</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #fdfdfd; /* clean white background */
+      color: #333;
+      padding: 30px;
+    }
+    form {
+      background: #fff;
+      padding: 25px;
+      max-width: 550px;
+      margin: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border: 2px solid #ffb6c1; /* pastel pink border */
+    }
+    h2 {
+      text-align: center;
+      color: #8f3c3c;
+      margin-bottom: 20px;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+      background: #fafafa;
+      color: #333;
+      font-family: 'Comic Sans MS', cursive;
+    }
+    input::placeholder {
+      color: #aaa;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ffb6c1;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      display: block;
+      width: 100%;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #ee8187;
+    }
+    .note {
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+      margin-top: 10px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<form id="gagForm">
+  <h2>Recommendation</h2>
+
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" required placeholder="Neo">
+
+  <label for="category">Category</label>
+  <input type="text" name="category" id="category" placeholder="Anime/Manga/Manhwa">
+
+  <label for="like">If you like</label>
+  <input type="text" name="like" id="like" placeholder="Bleach">
+
+  <label for="alsoLike">You will also like</label>
+  <input type="text" name="alsoLike" id="alsoLike" placeholder="Black Clover">
+
+  <button type="submit">Submit</button>
+  <div class="note">Bigyan mo ko recommendation na mapanood or mabasa!</div>
+</form>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbx-fvZbmq8YQc6axuHNcfx1NlcBd5WiptpDKGv_ejKT7ij63PxJUYdou__LaI8fWZruKA/exec';
+  const form = document.getElementById('gagForm'); // fixed ID
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert("Data captured - Salamat! 🎉");
+        form.reset();
+      })
+      .catch(error => alert('Oops! Something went wrong.'));
+  });
+</script>
+
+</body>
+</html>
